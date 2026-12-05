@@ -7,7 +7,7 @@
 - [Admin Panel](/page_admin_panel.php)
 
 ## Additional info
-- There are [tests](https://github.com/daniilmaikovskiy/php-pet-tests) for this project
+- There are [tests](https://github.com/maikovskii-d/php-pet-tests-playwright) for this project
 
 ## how to start
 
