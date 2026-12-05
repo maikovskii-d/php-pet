@@ -2,7 +2,9 @@
 function Posts($posts, $user) {
   $posts_filtered = array_values(array_filter(
     $posts,
-    function ($post) use ($user) {
+    function ($postDict) use ($user) {
+      $post = (object)$postDict;
+      
       return $post->user_id === $user->id;
     },
   ));
@@ -14,7 +16,8 @@ function Posts($posts, $user) {
   return implode(
     '',
     array_map(
-      function($post) {
+      function($postDict) {
+        $post = (object)$postDict;
         $p_tag_unique_id = POST_ID_PREFIX.$post->id;
         $html_date_updated = (
           $post->updated

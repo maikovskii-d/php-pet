@@ -1,7 +1,7 @@
 <?php
 require_once('settings.php');
+require_once('db.php');
 require_once('utils/polyfills.php');
-require_once('utils/get_users.php');
 require_once('utils/get_posts.php');
 require_once('utils/check_cookie_user.php');
 require_once('utils/get_cookie_user.php');
@@ -18,8 +18,11 @@ if ($user->role !== 'admin') {
   exit;
 }
 
-$users = get_users();
-$posts = get_posts();
+$stmt = $pdo->query('SELECT * FROM Users');
+$users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+$stmt = $pdo->query('SELECT * FROM Posts');
+$posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <?=StartComponent('Admin Panel')?>
 <?=HeaderComponent($user, true)?>

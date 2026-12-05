@@ -1,7 +1,8 @@
 <?php
 function PostsTable($posts) {
   $table_rows = implode('', array_map(
-    function ($post) {
+    function ($postDict) {
+      $post = (object)$postDict;
       $btn_click = "window.location = '/api_delete_post.php?id=$post->id&r=/page_admin_panel.php'";
 
       return "

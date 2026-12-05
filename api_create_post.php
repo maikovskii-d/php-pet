@@ -1,24 +1,25 @@
 <?php
+require_once('error.php');
 require_once('settings.php');
-require_once('utils/polyfills.php');
-require_once('utils/get_posts.php');
-require_once('utils/set_posts.php');
+require_once('db.php');
 require_once('utils/get_cookie_user.php');
 
 function create_post($content, $title = '') {
+  global $pdo;
+  
   if ($content) {
     $user = get_cookie_user();
+    $user_id = $user->id;
+    $created = date('Y-m-d H:i:s');
 
-    $new_post = [
-      'id' => ''.time(),
-      'user_id' => $user->id,
-      'title' => $title,
-      'content' => $content,
-      'created' => date('Y-m-d H:i:s'),
-      'updated' => null,
-    ];
-
-    set_posts([$new_post, ...get_posts()]);
+    $sql = "INSERT INTO Posts (user_id, title, content, created)
+            VALUES ('$user_id', '$title', '$content', '$created')";
+    
+    try {
+      $pdo->query($sql);
+    } catch (PDOException $ex) {
+      echo 'Ошибка SQL: ' . $ex->getMessage();
+  }
   }
 }
 

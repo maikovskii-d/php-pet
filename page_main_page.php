@@ -1,5 +1,6 @@
 <?php
 require_once('settings.php');
+require_once('db.php');
 require_once('utils/polyfills.php');
 require_once('utils/get_posts.php');
 require_once('utils/check_cookie_user.php');
@@ -10,7 +11,9 @@ require_once('components/Posts.php');
 require_once('components/HeaderComponent.php');
 require_once('forms/CreatePostForm.php');
 
-$posts = get_posts();
+$stmt = $pdo->query('SELECT * FROM Posts');
+$posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 $user = get_cookie_user();
 ?>
 <?=StartComponent('Main Page')?>

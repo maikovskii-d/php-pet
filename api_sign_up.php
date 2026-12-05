@@ -1,27 +1,38 @@
 <?php
+require_once('error.php');
 require_once('settings.php');
-require_once('utils/polyfills.php');
-require_once('utils/get_users.php');
-require_once('utils/set_users.php');
+require_once('db.php');
+require_once('utils/find_user.php');
 require_once('utils/set_cookie_user.php');
 
-$users = get_users();
+$post_name = $_POST['name'];
+$post_password = $_POST['password'];
 
-$found_user = array_find($users, function ($user) {
-  return $user->name === $_POST['name'];
-});
+$found_user = find_user($pdo, $post_name);
 
 if (!$found_user) {
-  $new_user = [
-    'id' => ''.time(),
-    'name' => $_POST['name'],
-    'password' => $_POST['password'],
-    'role' => 'customer',
-  ];
+  $sql = "INSERT INTO Users (name, password, role)
+          VALUES ('$post_name', '$post_password', 'customer')";
 
-  set_users([$new_user, ...$users]);
-  set_cookie_user($new_user);
+  echo '<pre>Выполняется запрос: '.htmlspecialchars($sql).'</pre>';
+
+  try {
+    $pdo->query($sql);
+    $new_user_id = $pdo->lastInsertId();
+
+    $sql = "SELECT * FROM USERS WHERE id = '$new_user_id'";
+
+    $stmt = $pdo->query($sql);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    set_cookie_user($user);
+  } catch (PDOException $ex) {
+      echo 'Ошибка SQL: ' . $ex->getMessage();
+  }
+}
+else {
+  echo 'Found';
 }
 
-header('Location: '.($found_user ? '/page_sign_up.php?already_exist='.$_POST['name'] : '/page_main_page.php'));
+header('Location: '.($found_user ? '/page_sign_up.php?already_exist='.$post_name : '/page_main_page.php'));
 ?>

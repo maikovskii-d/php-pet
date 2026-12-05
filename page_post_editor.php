@@ -1,7 +1,7 @@
 <?php
+require_once('error.php');
 require_once('settings.php');
-require_once('utils/polyfills.php');
-require_once('utils/get_posts.php');
+require_once('db.php');
 require_once('utils/check_cookie_user.php');
 require_once('utils/get_cookie_user.php');
 require_once('components/StartComponent.php');
@@ -11,9 +11,10 @@ require_once('forms/UpdatePostForm.php');
 
 $user = get_cookie_user();
 
-$editing_post = array_find(get_posts(), function ($post) {
-  return $post->id === $_GET['id'];
-});
+$sql = "SELECT * FROM Posts WHERE id = '".$_GET['id']."'";
+
+$stmt = $pdo->query($sql);
+$editing_post = (object)$stmt->fetch(PDO::FETCH_ASSOC);
 ?>
 <?=StartComponent('Post Editor')?>
 <?=HeaderComponent($user)?>

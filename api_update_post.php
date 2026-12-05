@@ -1,39 +1,22 @@
 <?php
 require_once('settings.php');
-require_once('utils/polyfills.php');
-require_once('utils/get_posts.php');
-require_once('utils/set_posts.php');
+require_once('db.php');
 
-function update_post($id, $user_id, $title, $content, $created) {
-  $editing_post = (object) [
-    'id' => $id,
-    'user_id' => $user_id,
-    'title' => $title,
-    'content' => $content,
-    'created' => $created,
-    'updated' => date('Y-m-d H:i:s'),
-  ];
+function update_post($id, $title, $content) {
+  global $pdo;
 
-  $posts = get_posts();
+  $updated = date('Y-m-d H:i:s');
+  $sql = "UPDATE Posts
+          SET title = '$title',
+              content = '$content',
+              updated = '$updated'
+          WHERE id = '$id'";
 
-  $found_key = array_find_key($posts, function ($post) use ($editing_post) {
-    return $post->id === $editing_post->id;
-  });
-
-  $posts[$found_key] = $editing_post;
-
-  set_posts($posts);
+  $pdo->query($sql);
 }
 
 if (isset($_POST['submit'])) {
-  update_post(
-    $_POST['id'],
-    $_POST['user_id'],
-    $_POST['title'],
-    $_POST['content'],
-    $_POST['created'],
-  );
-  
+  update_post($_POST['id'], $_POST['title'], $_POST['content']);
   header('Location: page_main_page.php');
 }
 ?>

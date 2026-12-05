@@ -1,7 +1,9 @@
 <?php
 function UsersTable($users) {
   $table_rows = implode('', array_map(
-    function ($user) {
+    function ($userDict) {
+      $user = (object)$userDict;
+      
       $btn_click = "
       window.location = '/api_delete_user.php?id=$user->id&r=/page_admin_panel.php'
       ";

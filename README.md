@@ -13,3 +13,7 @@
 
 1. docker compose up -d --build
 2. check [localhost](http://localhost)
+
+## how to stop
+
+- docker compose down --volumes

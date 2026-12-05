@@ -1,19 +1,12 @@
 <?php
 require_once('settings.php');
-require_once('utils/polyfills.php');
-require_once('utils/get_users.php');
-require_once('utils/set_users.php');
+require_once('db.php');
 
 if ($_GET['id']) {
   $id = $_GET['id'];
+  $sql = "DELETE FROM Users WHERE id = '$id'";
 
-  $users = get_users();
-
-  $users_new = array_values(array_filter($users, function ($user) use ($id) {
-    return $user->id !== $id;
-  }));
-
-  set_users(array_values($users_new));
+  $pdo->query($sql);
 }
 
 if ($_GET['r']) {
