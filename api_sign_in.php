@@ -6,7 +6,7 @@ require_once('utils/set_cookie_user.php');
 
 function find_user_with_password(PDO $pdo, string $name, string $password): ?object
 {
-  $sql = "SELECT * FROM users
+  $sql = "SELECT * FROM Users
           WHERE name = '$name' AND password = '$password'";
 
   $stmt = $pdo->query($sql);

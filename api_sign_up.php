@@ -9,7 +9,7 @@ $post_password = $_POST['password'];
 
 function find_user(PDO $pdo, string $name): ?object
 {
-  $sql = "SELECT * FROM users WHERE name = '$name'";
+  $sql = "SELECT * FROM Users WHERE name = '$name'";
 
   $stmt = $pdo->query($sql);
   $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -29,7 +29,7 @@ if (!$found_user) {
     $pdo->query($sql);
     $new_user_id = $pdo->lastInsertId();
 
-    $sql = "SELECT * FROM USERS WHERE id = '$new_user_id'";
+    $sql = "SELECT * FROM Users WHERE id = '$new_user_id'";
 
     $stmt = $pdo->query($sql);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
