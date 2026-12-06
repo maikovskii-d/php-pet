@@ -2,11 +2,20 @@
 require_once('error.php');
 require_once('settings.php');
 require_once('db.php');
-require_once('utils/find_user.php');
 require_once('utils/set_cookie_user.php');
 
 $post_name = $_POST['name'];
 $post_password = $_POST['password'];
+
+function find_user(PDO $pdo, string $name): ?object
+{
+  $sql = "SELECT * FROM users WHERE name = '$name'";
+
+  $stmt = $pdo->query($sql);
+  $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+  return $user ? (object)$user : null;
+}
 
 $found_user = find_user($pdo, $post_name);
 
